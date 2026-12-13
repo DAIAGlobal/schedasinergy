@@ -8,7 +8,7 @@ Base preparada para Next.js en Vercel y Supabase (`bdsinery`, región `eu-west-1
 - Schede: creación, edición y duplicación mediante caso de uso.
 - Persistencia: repositorios desacoplados, migraciones SQL y seed idempotente de 4 usuarios de desarrollo y 30 ejercicios.
 
-No se han instalado dependencias. Antes de ejecutar la aplicación, añade las dependencias de Next.js, React y el cliente de Supabase o PostgreSQL que se elija, y copia `.env.example` a `.env.local` sin subirlo a Git.
+El proyecto incluye Next.js, React, TypeScript, ESLint y el driver PostgreSQL `pg`. Copia `.env.example` a `.env.local`, completa solo las variables locales reales y no subas ese archivo a Git.
 
 ## Base de datos y despliegue
 
@@ -19,7 +19,14 @@ No se han instalado dependencias. Antes de ejecutar la aplicación, añade las d
 
 ## Comprobación aislada de PostgreSQL
 
-`src/persistence/scripts/test-postgres-connection.mjs` es un script exclusivamente de servidor: carga `.env.local`, ejecuta lecturas `SELECT` y muestra la base conectada y el total de ejercicios. Requiere que el driver `pg` exista en el entorno de ejecución; no se instala automáticamente.
+`src/persistence/scripts/test-postgres-connection.mjs` es un script exclusivamente de servidor: carga `.env.local`, ejecuta lecturas `SELECT` y muestra la base conectada y el total de ejercicios.
+
+```bash
+npm run check:types
+npm run lint
+npm run build
+npm run check:db
+```
 
 ## Reglas de dependencia
 
